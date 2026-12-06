@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="FRACTURE//RECORD — An archive of fragmented existence.">
+  <title>FRACTURE//RECORD — THE BROKEN ARCHIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+  <div class="scanline-layer" aria-hidden="true"></div>
+  <div class="cursor-crosshair" aria-hidden="true"><i></i><b></b></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" data-go-home aria-label="FRACTURE RECORD home">
+      <span class="brand-mark">F<span>/</span>R</span>
+      <span class="brand-name">FRACTURE<span>//</span>RECORD</span>
+    </a>
+    <div class="header-status"><span class="status-dot"></span><span>SYSTEM ONLINE</span><span class="header-divider"></span><span id="clock">00:00:00</span></div>
+    <button class="menu-trigger" id="menuTrigger" aria-label="メニュー" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- ENTRY -->
+    <section class="screen entry-screen is-active" id="entryScreen" aria-labelledby="entryTitle">
+      <div class="entry-grid" aria-hidden="true"></div>
+      <div class="entry-coordinate coord-a">X: 09.441 / Y: 00.018</div>
+      <div class="entry-coordinate coord-b">ARCHIVE NODE — 07</div>
+      <div class="entry-side-label">UNSTABLE MEMORY STORAGE / EST. UNKNOWN</div>
+      <div class="entry-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> A DATABASE OF UNDEFINED EXISTENCE</div>
+        <h1 id="entryTitle" class="hero-title"><span>FRACTURE</span><em>//</em><span>RECORD</span></h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">AN ARCHIVE OF<br><strong>FRAGMENTED EXISTENCE.</strong><small>断片化した存在の記録領域</small></p>
+          <button class="enter-button" id="enterButton">
+            <span class="enter-index">01 / ACCESS</span><span class="enter-label">ENTER THE ARCHIVE</span><span class="enter-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+      <div class="entry-footer"><span>NO. 000 / ENTRY POINT</span><span>ALL RECORDS ARE SUBJECT TO CHANGE</span><span class="signal-text">SIGNAL: <b>FLUCTUATING</b></span></div>
+      <div class="entry-orbit orbit-one" aria-hidden="true"></div><div class="entry-orbit orbit-two" aria-hidden="true"></div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="screen archive-screen" id="archiveScreen" aria-labelledby="archiveTitle" aria-hidden="true">
+      <div class="section-topline"><span>F/R — DATABASE TERMINAL</span><span>ACCESS LEVEL : OBSERVER</span><span id="recordCountTop">RECORDS : 00</span></div>
+      <div class="archive-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> INDEX / ALL REGISTERED ENTITIES</p><h2 id="archiveTitle">THE <em>ARCHIVE</em><sup>02</sup></h2></div>
+        <p class="archive-intro">Every fragment has a trace.<br>Every trace has a name.<small>すべての記録には、痕跡がある。</small></p>
+      </div>
+      <div class="archive-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="SEARCH RECORD / NAME / ID" autocomplete="off"><kbd>↵</kbd></label>
+        <div class="tool-right"><span class="filter-label">SORT //</span><button class="sort-button active" data-sort="default">INDEX</button><button class="sort-button" data-sort="name">NAME</button><button class="random-button" id="randomButton">RANDOM ACCESS <b>↗</b></button></div>
+      </div>
+      <div class="archive-layout">
+        <aside class="archive-aside">
+          <div class="aside-block"><span class="aside-label">DIRECTORY</span><strong>00<span>/</span>ALL</strong><p>REGISTERED RECORDS</p></div>
+          <div class="aside-block"><span class="aside-label">SYSTEM NOTE</span><p class="system-note" id="systemNote">A record may contain missing or corrupted data.</p></div>
+          <div class="vertical-stamp">FRACTURE / DATA COLLECTION UNIT</div>
+        </aside>
+        <div class="record-grid" id="recordGrid" aria-live="polite"></div>
+      </div>
+      <div class="archive-bottom"><span>END OF INDEX — <b id="bottomCount">00</b> ITEMS</span><span>SELECT A RECORD TO INSPECT <i>↗</i></span></div>
+    </section>
+
+    <!-- DETAIL -->
+    <section class="screen detail-screen" id="detailScreen" aria-hidden="true">
+      <div class="detail-topline"><span>F/R — RECORD VIEWER</span><span id="detailStatus">DATA STATUS : PARTIAL</span><span>03 / INSPECTION</span></div>
+      <button class="back-button" id="backButton"><span class="back-arrow">↙</span><span>RETURN TO INDEX</span><small>一覧へ戻る</small></button>
+      <div class="detail-shell" id="detailShell"></div>
+      <div class="detail-bottom"><span>FRACTURE//RECORD</span><span>OBSERVATION DOES NOT ALTER THE ORIGINAL DATA</span><span id="detailPosition">00 / 00</span></div>
+    </section>
+  </main>
+
+  <div class="system-toast" id="systemToast" role="status" aria-live="polite"></div>
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <button class="menu-close" id="menuClose">CLOSE <b>×</b></button>
+    <p class="eyebrow">QUICK ACCESS / NAVIGATION</p>
+    <button data-menu-go="entry">00 <span>ENTRY POINT</span> ↗</button>
+    <button data-menu-go="archive">01 <span>THE ARCHIVE</span> ↗</button>
+    <div class="menu-foot">FRACTURE//RECORD <small>UNDEFINED / UNREGISTERED / UNSTABLE</small></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
