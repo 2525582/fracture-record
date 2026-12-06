@@ -38,7 +38,7 @@
         <div class="hero-bottom">
           <p class="hero-copy">AN ARCHIVE OF<br><strong>FRAGMENTED EXISTENCE.</strong><small>断片化した存在の記録領域</small></p>
           <button class="enter-button" id="enterButton">
-            <span class="enter-index">01 / ACCESS</span><span class="enter-label">ENTER THE ARCHIVE</span><span class="enter-arrow">↗</span>
+            <span class="enter-index">01 / ACCESS</span><span class="enter-label">ENTER THE ARCHIVE</span>
           </button>
         </div>
       </div>
@@ -54,8 +54,8 @@
         <p class="archive-intro">Every fragment has a trace.<br>Every trace has a name.<small>すべての記録には、痕跡がある。</small></p>
       </div>
       <div class="archive-tools">
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="SEARCH RECORD / NAME / ID" autocomplete="off"><kbd>↵</kbd></label>
-        <div class="tool-right"><span class="filter-label">SORT //</span><button class="sort-button active" data-sort="default">INDEX</button><button class="sort-button" data-sort="name">NAME</button><button class="random-button" id="randomButton">RANDOM ACCESS <b>↗</b></button></div>
+        <label class="search-box"><input id="searchInput" type="search" placeholder="SEARCH RECORD / NAME / ID" autocomplete="off"></label>
+        <div class="tool-right"><span class="filter-label">SORT //</span><button class="sort-button active" data-sort="default">INDEX</button><button class="sort-button" data-sort="name">NAME</button><button class="random-button" id="randomButton">RANDOM ACCESS</button></div>
       </div>
       <div class="archive-layout">
         <aside class="archive-aside">
@@ -65,13 +65,13 @@
         </aside>
         <div class="record-grid" id="recordGrid" aria-live="polite"></div>
       </div>
-      <div class="archive-bottom"><span>END OF INDEX — <b id="bottomCount">00</b> ITEMS</span><span>SELECT A RECORD TO INSPECT <i>↗</i></span></div>
+      <div class="archive-bottom"><span>END OF INDEX — <b id="bottomCount">00</b> ITEMS</span><span>SELECT A RECORD TO INSPECT</span></div>
     </section>
 
     <!-- DETAIL -->
     <section class="screen detail-screen" id="detailScreen" aria-hidden="true">
       <div class="detail-topline"><span>F/R — RECORD VIEWER</span><span id="detailStatus">DATA STATUS : PARTIAL</span><span>03 / INSPECTION</span></div>
-      <button class="back-button" id="backButton"><span class="back-arrow">↙</span><span>RETURN TO INDEX</span><small>一覧へ戻る</small></button>
+      <button class="back-button" id="backButton"><span>RETURN TO INDEX</span><small>一覧へ戻る</small></button>
       <div class="detail-shell" id="detailShell"></div>
       <div class="detail-bottom"><span>FRACTURE//RECORD</span><span>OBSERVATION DOES NOT ALTER THE ORIGINAL DATA</span><span id="detailPosition">00 / 00</span></div>
     </section>
@@ -81,8 +81,8 @@
   <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
     <button class="menu-close" id="menuClose">CLOSE <b>×</b></button>
     <p class="eyebrow">QUICK ACCESS / NAVIGATION</p>
-    <button data-menu-go="entry">00 <span>ENTRY POINT</span> ↗</button>
-    <button data-menu-go="archive">01 <span>THE ARCHIVE</span> ↗</button>
+    <button data-menu-go="entry">00 <span>ENTRY POINT</span></button>
+    <button data-menu-go="archive">01 <span>THE ARCHIVE</span></button>
     <div class="menu-foot">FRACTURE//RECORD <small>UNDEFINED / UNREGISTERED / UNSTABLE</small></div>
   </div>
   <script src="script.js"></script>

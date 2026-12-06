@@ -132,12 +132,12 @@ function renderArchive() {
           <span class="card-number">${escapeHTML(character.id)}</span>
           <span class="card-status">${escapeHTML(character.status || "DATA PARTIAL")}</span>
           ${image}
-          <span class="card-corner">↗</span>
+          
         </div>
         <div class="card-info">
           <div><div class="card-name">${escapeHTML(character.name)}</div><div class="card-reading">${escapeHTML(character.reading || "")}</div></div>
           <span class="card-tag">${escapeHTML(character.category || "UNCLASSIFIED")}</span>
-          <div class="card-meta"><span>RECORD / ${pad(index + 1)}</span><span>OPEN DATA ↗</span></div>
+          <div class="card-meta"><span>RECORD / ${pad(index + 1)}</span><span>OPEN DATA</span></div>
         </div>
       </button>`;
   }).join("") : '<div class="empty-state">NO MATCHING RECORDS FOUND.<br><br>検索条件に一致する記録はありません。</div>';
